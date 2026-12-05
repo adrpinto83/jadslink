@@ -26,6 +26,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useReactToPrint } from 'react-to-print';
 import { toast } from 'sonner';
+import AppLogo from '@/components/AppLogo';
 import {
   Search,
   Printer,
@@ -35,7 +36,6 @@ import {
   Copy,
   Ban,
   MoreVertical,
-  Wifi,
   DollarSign,
   Share2,
   Trash2,
@@ -119,7 +119,7 @@ const PrintableTicket = React.forwardRef<HTMLDivElement, {
           {logoUrl ? (
             <img src={logoUrl} alt={tenant?.name} className="h-8 w-auto max-w-[100px]" />
           ) : (
-            <Wifi className="h-6 w-6 text-blue-600" />
+            <AppLogo size="sm" />
           )}
           <h2 className="text-md font-bold text-gray-800">{tenant?.name || 'JADSlink'}</h2>
         </div>
@@ -151,6 +151,11 @@ const PrintableTicket = React.forwardRef<HTMLDivElement, {
             <p className="font-mono text-xl font-bold tracking-wider bg-gray-100 px-2 py-1 rounded border-gray-300 border">{ticket.code}</p>
           </div>
         </div>
+      </div>
+
+      <div className="flex items-center justify-center gap-1 pt-2 mt-2 border-t border-dashed">
+        <span className="text-[10px] text-gray-500">Conectado por</span>
+        <AppLogo variant="full" size="sm" className="!h-5" />
       </div>
     </div>
   );
