@@ -230,12 +230,12 @@ def get_default_portal_html() -> str:
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Portal JADSlink</title>
+        <title>JADSLink - Internet satelital</title>
         <style>
             * { margin: 0; padding: 0; box-sizing: border-box; }
             body {
                 font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                background: linear-gradient(135deg, #1D4ED8 0%, #0891B2 100%);
                 min-height: 100vh;
                 display: flex;
                 align-items: center;
@@ -251,8 +251,9 @@ def get_default_portal_html() -> str:
                 width: 100%;
                 text-align: center;
             }
-            h1 { color: #1a202c; margin-bottom: 10px; font-size: 28px; }
-            p { color: #718096; margin-bottom: 30px; }
+            .brand { display: inline-flex; align-items: center; gap: 12px; text-align: left; } .brand-icon { flex-shrink: 0; filter: drop-shadow(0 4px 8px rgba(29,78,216,0.3)); } .title { font-size: 30px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.1; } .t-jads { color: #1D4ED8; } .t-link { color: #0EA5A4; background: linear-gradient(90deg, #06B6D4, #10B981); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; } .tagline { font-size: 10px; font-weight: 600; letter-spacing: 1px; white-space: nowrap; color: #64748B; margin-top: 4px; } @media (max-width: 360px) { .tagline { white-space: normal; } }
+            .header { margin-bottom: 28px; }
+            .hint { color: #718096; margin-bottom: 20px; }
             input {
                 width: 100%;
                 padding: 12px;
@@ -265,7 +266,7 @@ def get_default_portal_html() -> str:
             button {
                 width: 100%;
                 padding: 12px;
-                background: #667eea;
+                background: linear-gradient(135deg, #2563EB 0%, #06B6D4 100%);
                 color: white;
                 border: none;
                 border-radius: 8px;
@@ -273,13 +274,13 @@ def get_default_portal_html() -> str:
                 font-weight: 600;
                 cursor: pointer;
             }
-            button:hover { background: #5568d3; }
+            button:hover { opacity: 0.92; }
         </style>
     </head>
     <body>
         <div class="container">
-            <h1>🌐 JADSlink</h1>
-            <p>Ingresa tu código de ticket</p>
+            <div class="header"><div class="brand"><svg class="brand-icon" viewBox="0 0 168 168" width="56" height="56" aria-hidden="true"><defs><linearGradient id="jl-b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs><rect width="168" height="168" rx="42" fill="url(#jl-b)"/><g transform="translate(84 97)" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="13"><path d="M-56 -18A80 80 0 0 1 56 -18"/><path d="M-35 4A50 50 0 0 1 35 4"/><path d="M-15 25A22 22 0 0 1 15 25"/><circle cx="0" cy="46" r="9" fill="#fff" stroke="none"/></g></svg><div><h1 class="title"><span class="t-jads">JADS</span><span class="t-link">Link</span></h1><p class="tagline">INTERNET SATELITAL · DONDE ESTÉS</p></div></div></div>
+            <p class="hint">Ingresa tu código de ticket</p>
             <form method="POST" action="/activate">
                 <input type="text" name="code" placeholder="Código" maxlength="8" required autofocus>
                 <button type="submit">Activar</button>
