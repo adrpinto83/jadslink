@@ -1071,7 +1071,10 @@ document.getElementById("btn-gen-codes").addEventListener("click", async () => {
   const devId = document.getElementById("codes-device-select").value;
   if (!devId) return;
 
-  let durMin = ticketDurMin;
+  // Leer la duración del chip activo (la variable puede quedar desfasada)
+  const activeChip = document.querySelector("#dur-chips .chip.active");
+  let durMin = activeChip ? parseInt(activeChip.dataset.min) : ticketDurMin;
+
   if (durMin === 0) {
     const h = parseFloat(document.getElementById("dur-custom-val").value);
     if (!h || h <= 0) return alert("Ingresa una duración válida");
