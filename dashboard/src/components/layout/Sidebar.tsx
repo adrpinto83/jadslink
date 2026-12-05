@@ -24,8 +24,7 @@ const Sidebar: React.FC = () => {
   return (
     <aside className="w-64 flex-shrink-0 p-4 bg-white border-r border-gray-200 shadow-sm">
       <div className="flex items-center mb-8">
-        <AppLogo size="sm" className="mr-2" />
-        <h1 className="text-xl font-bold text-gray-900">JADSlink</h1>
+        <AppLogo variant="full" size="sm" />
       </div>
       <nav className="space-y-2">
         {/* Dashboard - Visible para todos */}

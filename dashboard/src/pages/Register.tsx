@@ -94,10 +94,9 @@ const Register: React.FC = () => {
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-gray-900 dark:to-gray-800 px-4 py-8">
       <Card className="w-full max-w-lg p-8 shadow-xl">
         <div className="text-center mb-8">
-          <div className="mx-auto mb-4">
-            <AppLogo size="md" />
-          </div>
-          <h1 className="text-3xl font-bold mb-2 text-gray-900 dark:text-white">JADSlink</h1>
+          <h1 className="flex justify-center mb-4">
+            <AppLogo variant="full" size="md" />
+          </h1>
           <p className="text-gray-600 dark:text-gray-400">Crea tu cuenta en segundos</p>
         </div>
 

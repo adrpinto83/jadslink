@@ -1,67 +1,59 @@
-import React, { useEffect, useState } from 'react';
-import { Wifi } from 'lucide-react';
-import apiClient from '@/api/client';
+import React from 'react';
+import jadslinkIcon from '@/assets/brand/jadslink-icon.svg';
+import jadslinkLogo from '@/assets/brand/jadslink-logo.png';
 
 interface AppLogoProps {
   /**
-   * Tamaño del logo
-   * 'sm' = w-8 h-8 (32px)
-   * 'md' = w-12 h-12 (48px)
-   * 'lg' = w-16 h-16 (64px)
+   * Tamaño del ícono (variant="icon")
+   * 'sm' = 32px, 'md' = 48px, 'lg' = 64px
+   * Altura del logo completo (variant="full")
+   * 'sm' = 40px, 'md' = 64px, 'lg' = 96px
    */
   size?: 'sm' | 'md' | 'lg';
   /**
-   * Classes adicionales
+   * 'icon' = solo el ícono WiFi
+   * 'full' = ícono + "JADSLink" + frase (logo oficial)
    */
+  variant?: 'icon' | 'full';
   className?: string;
 }
 
-const sizeMap = {
+const iconSizeMap = {
   sm: 'w-8 h-8',
   md: 'w-12 h-12',
   lg: 'w-16 h-16',
 };
 
+const fullSizeMap = {
+  sm: 'h-10',
+  md: 'h-16',
+  lg: 'h-24',
+};
+
+/**
+ * Logo oficial de JADSLink (archivos fuente en docs/brand/).
+ */
 const AppLogo: React.FC<AppLogoProps> = ({
   size = 'sm',
-  className = ''
+  variant = 'icon',
+  className = '',
 }) => {
-  const [logoUrl, setLogoUrl] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    // Obtener logo de JADSlink (público, sin autenticación)
-    apiClient
-      .get('/admin/logo/public')
-      .then((response) => {
-        if (response.data.logo_url) {
-          setLogoUrl(response.data.logo_url);
-        }
-      })
-      .catch((error) => {
-        console.error("Error cargando logo de JADSlink:", error);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
-  }, []);
-
-  // Si tiene logo personalizado, mostrar la imagen
-  if (logoUrl && !loading) {
+  if (variant === 'full') {
     return (
       <img
-        src={logoUrl}
-        alt="JADSlink"
-        className={`${sizeMap[size]} object-contain rounded-lg ${className}`}
+        src={jadslinkLogo}
+        alt="JADSLink"
+        className={`${fullSizeMap[size]} w-auto object-contain ${className}`}
       />
     );
   }
 
-  // Por defecto, mostrar icono de WiFi con gradiente azul
   return (
-    <div className={`${sizeMap[size]} bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center ${className}`}>
-      <Wifi className="w-4 h-4 text-white" />
-    </div>
+    <img
+      src={jadslinkIcon}
+      alt="JADSLink"
+      className={`${iconSizeMap[size]} object-contain ${className}`}
+    />
   );
 };
 

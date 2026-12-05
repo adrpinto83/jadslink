@@ -41,11 +41,9 @@ const Login: React.FC = () => {
       <div className="w-full lg:w-2/5 flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-gray-900 dark:to-gray-800 p-6 overflow-hidden">
         <div className="w-full max-w-md space-y-8">
           <div className="text-center">
-            <div className="flex justify-center mb-4">
-              <AppLogo size="lg" className="shadow-lg" />
-            </div>
-            <h1 className="text-3xl font-bold text-gray-900 dark:text-white">JADSlink</h1>
-            <p className="text-gray-600 dark:text-gray-400 mt-1">Conectividad Satelital Comercial</p>
+            <h1 className="flex justify-center">
+              <AppLogo variant="full" size="lg" />
+            </h1>
           </div>
 
           <Card className="border-0 shadow-xl">
