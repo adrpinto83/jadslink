@@ -2360,3 +2360,20 @@ body {
     opacity: 0;
   }
 }
+
+/* ═══ Logo oficial JADSLink ═══ */
+.brand-icon { display: block; flex-shrink: 0; border-radius: 24%; }
+.brand-word { font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
+.brand-word .bw-jads,
+.brand-word .bw-link {
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.brand-word .bw-jads { background-image: linear-gradient(135deg, #60A5FA, #3B82F6); }
+.brand-word .bw-link { background-image: linear-gradient(135deg, #06B6D4, #10B981); }
+[data-theme="light"] .brand-word .bw-jads { background-image: linear-gradient(135deg, #3B82F6, #1D4ED8); }
+.login-logo { display: flex; justify-content: center; }
+.login-logo .brand-icon { filter: drop-shadow(0 4px 12px rgba(37, 99, 235, 0.35)); }
+.login-card h1 .brand-word { font-size: 1.1em; }

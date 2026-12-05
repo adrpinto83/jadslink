@@ -20,8 +20,8 @@ DEFAULTS = {
     "portal_tagline":  "Internet • Acceso WiFi",
     "portal_prompt":   "Ingresa tu código de acceso",
     "portal_button":   "CONECTAR",
-    "portal_color1":   "#4f8ef7",
-    "portal_color2":   "#a259f7",
+    "portal_color1":   "#3B82F6",
+    "portal_color2":   "#06B6D4",
     "portal_footer":   "",
     "portal_logo_url": "",
 }
@@ -53,7 +53,7 @@ TEMPLATE = """<!DOCTYPE html>
 body{font-family:Arial,sans-serif;background:linear-gradient(135deg,#060d1f 0%,#0d1b3e 50%,#130a2e 100%);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
 .box{background:rgba(255,255,255,0.06);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.10);padding:40px 32px 32px;border-radius:24px;text-align:center;width:100%;max-width:400px;box-shadow:0 24px 64px rgba(0,0,0,0.6)}
 .logo{max-width:150px;max-height:72px;margin:0 auto 18px;display:block;border-radius:8px}
-.wifi-icon{margin:0 auto 18px;display:block;width:54px;height:46px}
+.wifi-icon{margin:0 auto 18px;display:block;width:64px;height:64px;filter:drop-shadow(0 6px 16px rgba(37,99,235,.35))}
 h1{font-size:28px;font-weight:800;letter-spacing:2px;margin-bottom:6px;background:linear-gradient(90deg,@@COLOR1@@,@@COLOR2@@);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .tagline{color:#6b7da0;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:28px}
 .prompt{color:#a8b8d8;font-size:14px;margin-bottom:12px;font-weight:500}
@@ -70,8 +70,8 @@ button:active{transform:scale(.98)}
 .powered{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
 .powered-label{font-size:10px;color:#3a4a68;letter-spacing:1.5px;text-transform:uppercase}
 .powered-brand{display:flex;align-items:center;gap:5px}
-.jads-logo-mini{width:18px;height:15px;flex-shrink:0}
-.powered-name{font-size:12px;font-weight:700;letter-spacing:.5px;background:linear-gradient(90deg,@@COLOR1@@,@@COLOR2@@);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.jads-logo-mini{width:16px;height:16px;flex-shrink:0}
+.powered-name{font-size:12px;font-weight:800;letter-spacing:.3px}.powered-name span{-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}.pn-jads{background-image:linear-gradient(135deg,#60A5FA,#3B82F6)}.pn-link{background-image:linear-gradient(135deg,#06B6D4,#10B981)}
 .powered:hover .powered-name{opacity:.8}
 .ad-chip{display:inline-block;margin-top:10px;padding:5px 12px;border:1px solid rgba(@@COLOR1_RGB@@,0.25);border-radius:20px;font-size:10px;color:#5a7aaa;letter-spacing:.5px;text-decoration:none;transition:border-color .2s,color .2s}
 .ad-chip:hover{border-color:@@COLOR1@@;color:@@COLOR1@@}
@@ -84,12 +84,7 @@ button:active{transform:scale(.98)}
 <body>
 <div class="box">
   @@LOGO@@
-  <svg class="wifi-icon @@LOGO_HIDE@@" viewBox="0 0 54 46" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M2 10C9.74 3.6 19.44 0 27 0s17.26 3.6 25 10" stroke="@@COLOR1@@" stroke-width="3.5" stroke-linecap="round" opacity=".25"/>
-    <path d="M7 18C13.6 11.6 20.6 9 27 9s13.4 2.6 20 9" stroke="@@COLOR1@@" stroke-width="3.5" stroke-linecap="round" opacity=".5"/>
-    <path d="M13.5 26C18 21.2 22.4 19 27 19s9 2.2 13.5 7" stroke="@@COLOR1@@" stroke-width="3.5" stroke-linecap="round" opacity=".8"/>
-    <circle cx="27" cy="38" r="5" fill="@@COLOR1@@"/>
-  </svg>
+  <svg class="wifi-icon @@LOGO_HIDE@@" viewBox="0 0 168 168" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="jl-b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs><rect width="168" height="168" rx="42" fill="url(#jl-b)"/><g transform="translate(84 97)" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="13"><path d="M-56 -18A80 80 0 0 1 56 -18"/><path d="M-35 4A50 50 0 0 1 35 4"/><path d="M-15 25A22 22 0 0 1 15 25"/><circle cx="0" cy="46" r="9" fill="#fff" stroke="none"/></g></svg>
   <h1>@@TITLE@@</h1>
   <p class="tagline">@@TAGLINE@@</p>
   <p class="prompt">@@PROMPT@@</p>
@@ -116,13 +111,8 @@ button:active{transform:scale(.98)}
   <a class="powered" href="https://jadsstudio.com" target="_blank" rel="noopener">
     <span class="powered-label">Desarrollado por</span>
     <span class="powered-brand">
-      <svg class="jads-logo-mini" viewBox="0 0 26 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M1 5C4.87 1.8 9.72 0 13 0s8.13 1.8 12 5" stroke="@@COLOR1@@" stroke-width="2" stroke-linecap="round" opacity=".4"/>
-        <path d="M3.5 8.5C6.8 5.8 9.8 4.5 13 4.5s6.2 1.3 9.5 4" stroke="@@COLOR1@@" stroke-width="2" stroke-linecap="round" opacity=".7"/>
-        <path d="M6.5 12C8.9 10 10.9 9 13 9s4.1 1 6.5 3" stroke="@@COLOR1@@" stroke-width="2" stroke-linecap="round"/>
-        <circle cx="13" cy="18" r="2.5" fill="@@COLOR1@@"/>
-      </svg>
-      <span class="powered-name">JADS Studio</span>
+      <svg class="jads-logo-mini" viewBox="0 0 168 168" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="jl-m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs><rect width="168" height="168" rx="42" fill="url(#jl-m)"/><g transform="translate(84 97)" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="13"><path d="M-56 -18A80 80 0 0 1 56 -18"/><path d="M-35 4A50 50 0 0 1 35 4"/><path d="M-15 25A22 22 0 0 1 15 25"/><circle cx="0" cy="46" r="9" fill="#fff" stroke="none"/></g></svg>
+      <span class="powered-name"><span class="pn-jads">JADS</span><span class="pn-link">Link</span></span>
     </span>
   </a>
   @@BUY_CHIP@@

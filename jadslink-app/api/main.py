@@ -8,7 +8,7 @@ from datetime import datetime, timedelta
 from . import database
 from .database import SessionLocal, DATA_DIR
 from .models import Base, Device, Settings, Report, Client
-from .routes import devices, codes, auth, portal, accounts, payments, shop, exchange
+from .routes import devices, codes, auth, portal, accounts, payments, shop, exchange, qr
 from .routes import settings as settings_route
 from .routes.auth import hash_pw, ADMIN_PASSWORD
 from .routes.devices import seed_devices
@@ -166,6 +166,7 @@ app.include_router(settings_route.router)
 app.include_router(portal.router)
 app.include_router(shop.router)
 app.include_router(exchange.router)
+app.include_router(qr.router)
 
 # Servir frontend estático
 FRONTEND = os.path.join(os.path.dirname(__file__), "..", "frontend")
@@ -175,6 +176,10 @@ if os.path.isdir(os.path.join(FRONTEND, "static")):
 @app.get("/", include_in_schema=False)
 def serve_frontend():
     return FileResponse(os.path.join(FRONTEND, "index.html"))
+
+@app.get("/site.webmanifest", include_in_schema=False)
+def serve_manifest():
+    return FileResponse(os.path.join(FRONTEND, "site.webmanifest"), media_type="application/manifest+json")
 
 @app.get("/health")
 def health():

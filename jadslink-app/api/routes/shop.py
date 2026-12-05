@@ -111,8 +111,8 @@ def shop_info(device_id: str, request: Request, db: Session = Depends(get_db)):
         "operator_name": acc.name,
         "branding": {
             "title":  cfg.get("portal_title") or "JADSLink",
-            "color1": cfg.get("portal_color1") or "#4f8ef7",
-            "color2": cfg.get("portal_color2") or "#a259f7",
+            "color1": cfg.get("portal_color1") or "#3B82F6",
+            "color2": cfg.get("portal_color2") or "#06B6D4",
             "logo":   cfg.get("portal_logo_url") or "",
         },
         "products": [_product_dict(p) for p in _active_products(acc.id, db)] if enabled else [],
@@ -392,7 +392,9 @@ button.main:disabled{opacity:.5}
 .qr{width:130px;height:130px;border-radius:10px;margin:8px auto;display:block}
 .link-btn{display:block;text-align:center;color:#5a7aaa;font-size:13px;margin-top:14px;background:none;border:none;cursor:pointer;width:100%;text-decoration:underline}
 .hidden{display:none}
-.foot{text-align:center;color:#3d4f6e;font-size:11px;margin-top:6px}
+.foot{text-align:center;color:#3d4f6e;font-size:11px;margin-top:6px;display:flex;align-items:center;justify-content:center;gap:5px}
+.foot img{width:14px;height:14px}
+.top-logo{display:block;margin:0 auto 10px;max-width:150px;max-height:64px;border-radius:14px}
 .foot a{color:#5a7aaa;text-decoration:none}
 .spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:sp 1s linear infinite;vertical-align:-2px;margin-right:6px}
 @keyframes sp{to{transform:rotate(360deg)}}
@@ -401,6 +403,7 @@ button.main:disabled{opacity:.5}
 <body>
 <div class="wrap">
   <div class="card">
+    @@LOGO@@
     <h1>@@TITLE@@</h1>
     <p class="sub">@@DEVICE@@ · Compra tu código de acceso WiFi</p>
   </div>
@@ -446,7 +449,7 @@ button.main:disabled{opacity:.5}
     <button class="link-btn" id="new-order-btn">Hacer otra compra</button>
   </div>
 
-  <p class="foot">Desarrollado por <a href="https://jadsstudio.com" target="_blank" rel="noopener">JADS Studio</a> · JADSLink</p>
+  <p class="foot">Desarrollado por <img src="/static/images/jadslink-icon.svg" alt=""> <a href="https://jadsstudio.com" target="_blank" rel="noopener">JADSLink</a></p>
 </div>
 
 <script>
@@ -549,7 +552,7 @@ function poll(token){
         $('st-approved').classList.remove('hidden');
         $('ok-code').textContent = o.code;
         $('ok-dur').textContent = fmtDur(o.duration_min);
-        $('ok-qr').src = 'https://api.qrserver.com/v1/create-qr-code/?size=130x130&data=' + encodeURIComponent(o.code) + '&bgcolor=0d1b3e&color=ffffff&margin=4';
+        $('ok-qr').src = '/api/qr?size=260&fg=0d1b3e&bg=ffffff&data=' + encodeURIComponent(o.code);
       } else if (o.status === 'rejected') {
         clearInterval(pollTimer);
         $('st-pending').classList.add('hidden');
@@ -603,6 +606,12 @@ def buy_page(device_id: str, request: Request, db: Session = Depends(get_db)):
     out = out.replace("@@DEVICE_ID@@", html.escape(device.id, quote=True))
     out = out.replace("@@TITLE@@", html.escape(cfg.get("portal_title") or "JADSLink"))
     out = out.replace("@@DEVICE@@", html.escape(device.name))
-    out = out.replace("@@C1@@", _color(cfg.get("portal_color1"), "#4f8ef7"))
-    out = out.replace("@@C2@@", _color(cfg.get("portal_color2"), "#a259f7"))
+    op_logo = (cfg.get("portal_logo_url") or "").strip()
+    if op_logo and _re.match(r"^https://", op_logo):
+        logo_html = f'<img class="top-logo" src="{html.escape(op_logo, quote=True)}" alt="logo">'
+    else:
+        logo_html = '<img class="top-logo" src="/static/images/jadslink-icon.svg" alt="JADSLink" width="56" height="56">'
+    out = out.replace("@@LOGO@@", logo_html)
+    out = out.replace("@@C1@@", _color(cfg.get("portal_color1"), "#3B82F6"))
+    out = out.replace("@@C2@@", _color(cfg.get("portal_color2"), "#06B6D4"))
     return HTMLResponse(content=out, headers={"Cache-Control": "no-store"})

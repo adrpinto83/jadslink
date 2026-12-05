@@ -12,6 +12,7 @@ from .auth import require_user, require_manage
 from .devices import require_api_key
 from ..scope import owned_device
 from .. import billing, ratelimit, quota
+from .qr import qr_url
 
 router = APIRouter(prefix="/api/devices/{device_id}/codes", tags=["codes"])
 
@@ -220,12 +221,12 @@ def print_vouchers(
 
     vouchers_html = ""
     for c in codes:
-        qr_url = f"https://api.qrserver.com/v1/create-qr-code/?size=110x110&data={c.code}&bgcolor=0d1b3e&color=4f8ef7&margin=4"
+        qr_src = qr_url(c.code, size=220, fg="0d1b3e", bg="ffffff")
         vouchers_html += f"""
 <div class="voucher">
-  <div class="v-brand">JADSLink</div>
+  <div class="v-brand"><span class="vb-jads">JADS</span><span class="vb-link">Link</span></div>
   <div class="v-net">{device.name}</div>
-  <img class="v-qr" src="{qr_url}" alt="{c.code}">
+  <img class="v-qr" src="{qr_src}" alt="{c.code}">
   <div class="v-code">{c.code}</div>
   <div class="v-dur">{dur_str(c.duration_min)} de acceso WiFi</div>
   <div class="v-foot">jadsstudio.com</div>
@@ -244,16 +245,17 @@ def print_vouchers(
 body{{background:#e8eaf0;font-family:Arial,sans-serif;padding:20px}}
 .top{{text-align:center;margin-bottom:18px}}
 .top h1{{font-size:17px;color:#333;margin-bottom:10px}}
-.print-btn{{padding:9px 28px;background:linear-gradient(90deg,#4f8ef7,#a259f7);color:#fff;
+.print-btn{{padding:9px 28px;background:linear-gradient(90deg,#2563EB,#06B6D4);color:#fff;
   border:none;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer}}
 .grid{{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:800px;margin:0 auto}}
 .voucher{{background:#0d1b3e;border-radius:10px;padding:12px 10px;text-align:center;
   color:#fff;page-break-inside:avoid;break-inside:avoid}}
-.v-brand{{font-size:13px;font-weight:800;letter-spacing:2px;
-  background:linear-gradient(90deg,#4f8ef7,#a259f7);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:2px}}
+.v-brand{{font-size:14px;font-weight:800;letter-spacing:.5px;margin-bottom:2px}}
+.v-brand span{{-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}}
+.vb-jads{{background-image:linear-gradient(135deg,#60A5FA,#3B82F6)}}
+.vb-link{{background-image:linear-gradient(135deg,#06B6D4,#10B981)}}
 .v-net{{font-size:8px;color:#7a8aaa;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}}
-.v-qr{{width:80px;height:80px;border-radius:6px;margin-bottom:6px}}
+.v-qr{{width:84px;height:84px;border-radius:6px;margin-bottom:6px;background:#fff}}
 .v-code{{font-size:17px;font-weight:800;letter-spacing:4px;color:#fff;margin-bottom:3px}}
 .v-dur{{font-size:8px;color:#9aa5c0;margin-bottom:8px}}
 .v-foot{{font-size:7px;color:#374151;border-top:1px solid #1e3a5f;padding-top:5px}}

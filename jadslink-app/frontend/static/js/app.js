@@ -512,7 +512,7 @@ function updateSalesLink() {
   const url = `${window.location.origin}/buy/${devId}`;
   document.getElementById("sales-link").textContent = url;
   document.getElementById("sales-qr").src =
-    `https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=${encodeURIComponent(url)}&margin=4`;
+    `/api/qr?size=220&data=${encodeURIComponent(url)}`;
 }
 
 document.getElementById("sales-device-select").addEventListener("change", updateSalesLink);
@@ -1303,7 +1303,7 @@ const PORTAL_FIELDS = ["portal_logo_url","portal_title","portal_tagline","portal
 const PORTAL_DEFAULTS = {
   portal_title: "JADSLink", portal_tagline: "Internet • Acceso WiFi",
   portal_prompt: "Ingresa tu código de acceso", portal_button: "CONECTAR",
-  portal_color1: "#4f8ef7", portal_color2: "#a259f7",
+  portal_color1: "#3B82F6", portal_color2: "#06B6D4",
   portal_footer: "Desarrollado por JADS Software", portal_logo_url: "",
 };
 
