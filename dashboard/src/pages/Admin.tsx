@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { DollarSign, BarChart3, Settings, CreditCard, Users, Gift, Building2 } from 'lucide-react';
+import AppLogo from '@/components/AppLogo';
 
 const Admin: React.FC = () => {
   const adminSections = [
@@ -53,11 +54,14 @@ const Admin: React.FC = () => {
 
   return (
     <div className="space-y-6 p-6">
-      <div>
-        <h1 className="text-3xl font-bold">Panel de Administración</h1>
-        <p className="text-gray-600 dark:text-gray-400 mt-2">
-          Gestiona la configuración global de JADSlink
-        </p>
+      <div className="flex items-center gap-4">
+        <AppLogo size="lg" />
+        <div>
+          <h1 className="text-3xl font-bold">Panel de Administración</h1>
+          <p className="text-gray-600 dark:text-gray-400 mt-1">
+            Gestiona la configuración global de JADSLink
+          </p>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
